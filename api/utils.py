@@ -124,7 +124,7 @@ def claim_cluster(user: str, pool: str) -> dict[str, str]:
     )
     try:
         _claim.deploy()
-    except Exception as exp:  # noqa: BLE001
+    except Exception as exp:  # ruff: ignore[catch-exception-or-base-exception]
         res["error"] = exp.summary()  # type: ignore[attr-defined]
     res["name"] = _claim.name
     return res

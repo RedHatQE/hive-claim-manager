@@ -21,6 +21,6 @@ db.init_app(app)
 
 try:
     ocp_client = get_client()
-except Exception as ex:  # noqa: BLE001
+except Exception as ex:  # ruff: ignore[catch-exception-or-base-exception]
     app.logger.error(f"Failed to get hive ocp client: {ex}")
     sys.exit(1)

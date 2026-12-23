@@ -124,7 +124,7 @@ def claim_cluster(user: str, pool: str) -> dict[str, str]:
     )
     try:
         _claim.deploy()
-    except Exception as exp:  # noqa: BLE001
+    except Exception as exp:  # ruff: ignore[catch-exception-or-base-exception]
         res["error"] = exp.summary()  # type: ignore[attr-defined]
     res["name"] = _claim.name
     return res
@@ -236,7 +236,7 @@ def get_claimed_cluster_kubeconfig(claim_name: str) -> dict[str, str]:
         client=ocp_client,
     )
     _kubeconfig_file_name = f"kubeconfig-{claim_name}"
-    with open(f"/tmp/{_kubeconfig_file_name}", "w") as fd:
+    with open(f"/tmp/{_kubeconfig_file_name}", "w", encoding="utf-8") as fd:
         fd.write(base64.b64decode(_secret.instance.data.kubeconfig).decode())
 
     return {"kubeconfig": f"/kubeconfig/{_kubeconfig_file_name}"}
